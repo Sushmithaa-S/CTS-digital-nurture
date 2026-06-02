@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+    <header id="mainHeader">
+        <div class="header-container">
+            <h1>City Council Portal</h1>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#bulletin">Bulletin</a></li>
+                    <li><a href="#register">Register</a></li>
+                    <li><a href="#feedback">Feedback</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="help.html" target="_blank">Help Center</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        
+        <section id="home">
+            <h2 style="color: #d32f2f;">Welcome to Your Neighborhood Hub</h2>
+            
+            <div id="welcomeBanner">
+                <h3>Welcome back, Resident!</h3>
+                <p>You are logged into the dashboard. Check out localized events below.</p>
+                <p>
+                    <span style="color: #d32f2f; font-weight: bold; text-transform: uppercase;">Special Offer:</span> 
+                    Register for an event today and receive a complimentary community eco-tote!
+                </p>
+            </div>
+            <p>Your centralized portal for <span class="highlight">local community engagement</span>, service requests, and active public schedules.</p>
+        </section>
+
+        <section id="events">
+            <h2>Upcoming & Past Events</h2>
+            <p class="highlight">Note: Due to unpredictable weather patterns, outdoor event logistics are subject to sudden shifts.</p>
+            
+            <div class="filter-controls">
+                <input type="text" id="eventSearch" placeholder="Search events by name... (Press Key)">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="market">Markets & Stalls</option>
+                    <option value="garden">Environment & Volunteering</option>
+                    <option value="music">Arts & Festivals</option>
+                    <option value="townhall">Governance & Meetings</option>
+                </select>
+            </div>
+
+            <div id="loadingSpinner" class="spinner-container">
+                <div class="spinner"></div>
+                <p>Fetching local events stream...</p>
+            </div>
+
+            <h3>Active Schedules</h3>
+            <div id="dynamicEventsContainer" class="events-grid"></div>
+
+            <h3>Past Event Gallery</h3>
+            <p class="gallery-tip"><em>Tip: Double-click an event image thumbnail to scale it up in place.</em></p>
+            <table class="gallery-table">
+                <caption>Archived snapshots of recent neighborhood city council achievements</caption>
+                <thead>
+                    <tr>
+                        <th>Standard Stalls</th>
+                        <th>Green Initiatives</th>
+                        <th>Cultural Gatherings</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <img class="event-photo" src="./images/img-1.jpg" alt="Fresh carrots at an outdoor stall" title="Weekend Farmers Market" tabindex="0">
+                            <p><strong>Farmers Market</strong></p>
+                        </td>
+                        <td>
+                            <img class="event-photo" src="./images/img-2.jpg" alt="Volunteers planting seedlings" title="Community Garden Build" tabindex="0">
+                            <p><strong>Garden Workday</strong></p>
+                        </td>
+                        <td>
+                            <img class="event-photo" src="./images/img-3.jpg" alt="Large stage set up in an open park" title="Music Festival Setup" tabindex="0">
+                            <p><strong>Concert in the Park</strong></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <img class="event-photo" src="./images/img-4.jpg" alt="Speakers presenting at a town hall" title="Town Hall Discussion" tabindex="0">
+                            <p><strong>Town Hall Meeting</strong></p>
+                        </td>
+                        <td>
+                            <img class="event-photo" src="./images/img-5.jpg" alt="Placeholder slot for future event" title="Empty Slot" tabindex="0">
+                            <p><strong>Coming Soon</strong></p>
+                        </td>
+                        <td>
+                            <img class="event-photo" src="./images/img-6.jpg" alt="Placeholder slot for future event" title="Empty Slot" tabindex="0">
+                            <p><strong>Coming Soon</strong></p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="bulletin">
+            <h2>Community Bulletin & Press</h2>
+            <div class="news-article">
+                <h3>Council Approves New Green Spaces Plan</h3>
+                <p>In a historic vote last Tuesday evening, the local city council approved an ambitious expansion of regional community gardens and urban forests. The strategic mandate allocates funding for three new residential parks, structural upgrades to existing municipal plots, and seasonal maintenance frameworks managed in partnership with neighborhood volunteer associations.</p>
+                <p>Public feedback sessions will commence next month to iron out logistical concerns regarding native flora integration, rainwater harvesting system placements, and accessible footpaths. Residents are strongly encouraged to register their tracking preferences early and download the informational guidelines package from our Help Center tab.</p>
+            </div>
+        </section>
+
+        <section id="video-invite">
+            <h2>Event Promo Video</h2>
+            <p>Watch a video summary of highlights from our upcoming annual community arts and governance schedule.</p>
+            <video id="promoVideo" width="450" controls>
+                <source src="./videos/video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <span id="videoStatus" class="status-indicator">Status: Loading stream assets...</span>
+        </section>
+
+        <section id="location-finder">
+            <h2>Locate Closest Municipal Events</h2>
+            <p>Allow browser localization positioning to map out distance vectors to city council activities near you.</p>
+            <button type="button" id="findLocationBtn" class="cta-button">Find Nearby Events</button>
+            <p id="locationDisplay" class="status-indicator">Location status: Unrequested.</p>
+        </section>
+
+        <section id="register">
+            <h2>Event Registration Form</h2>
+            <p>Secure your reservation tickets instantly below. Required elements are noted dynamically.</p>
+            
+            <form id="registrationForm" novalidate>
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" name="fullName" placeholder="John Doe" required autofocus>
+                <span class="error-msg" id="nameError"></span>
+
+                <label for="userEmail">Email Address:</label>
+                <input type="email" id="userEmail" name="userEmail" placeholder="name@example.com" required>
+                <span class="error-msg" id="emailError"></span>
+
+                <label for="eventDate">Preferred Date:</label>
+                <input type="date" id="eventDate" name="eventDate" required>
+                <span class="error-msg" id="dateError"></span>
+
+                <label for="eventType">Select Event Type:</label>
+                <select id="eventType" name="eventType" required>
+                    <option value="">-- Please choose an option --</option>
+                    <option value="market">Farmers Market</option>
+                    <option value="garden">Garden Workday</option>
+                    <option value="music">Concert in the Park</option>
+                    <option value="townhall">Town Hall Meeting</option>
+                </select>
+                <span class="error-msg" id="typeError"></span>
+
+                <label for="userMessage">Special Requests / Notes:</label>
+                <textarea id="userMessage" name="userMessage" rows="4" placeholder="Accessibility needs, group counts, dietary configurations..."></textarea>
+
+                <div class="form-actions">
+                    <input type="submit" id="submitRegBtn" value="Submit Registration">
+                    <input type="button" id="clearPrefBtn" value="Clear Preferences">
+                </div>
+
+                <output id="confirmation"></output>
+            </form>
+        </section>
+
+        <section id="feedback">
+            <h2>Event Feedback Panel</h2>
+            <p>Provide real-time behavioral insights to refine council event processing systems.</p>
+            
+            <form id="feedbackForm">
+                <label for="userPhone">Contact Phone Number:</label>
+                <input type="text" id="userPhone" placeholder="123-456-7890">
+
+                <label for="feedbackEvent">Event Attended:</label>
+                <select id="feedbackEvent">
+                    <option value="" data-fee="Rs.0.00">-- Select an Event --</option>
+                    <option value="market" data-fee="Free Entry">Farmers Market</option>
+                    <option value="garden" data-fee="Free Entry">Garden Workday</option>
+                    <option value="music" data-fee="Free Entry">Concert in the Park</option>
+                    <option value="townhall" data-fee="Rs.500.00 Registration Fee">Town Hall Meeting</option>
+                </select>
+                <span id="feeDisplay" class="meta-info">Event Fee: Rs.0.00</span>
+
+                <label for="commentsBox">Detailed Review Statement:</label>
+                <textarea id="commentsBox" rows="4" placeholder="Provide constructive details on your experience..."></textarea>
+                <span class="meta-info"><span id="charCounter">0</span> characters entered (Max 200)</span>
+
+                <input type="button" id="submitFeedbackBtn" value="Submit Feedback">
+            </form>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Administrative Division: 100 Municipal Square, District 1</p>
+            <p>Email: <a href="localcommunity@mail.org">localcommunity@mail.org</a></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026. All rights reserved.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>

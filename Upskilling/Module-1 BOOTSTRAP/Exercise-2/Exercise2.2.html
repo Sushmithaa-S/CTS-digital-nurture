@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 2.2 - Interactive JS Components</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <h2>Testing Interactive JS Plugins</h2>
+        <p class="text-muted">The items below require the dynamic bundle file to capture user clicks and process animations correctly.</p>
+        
+        <div class="hstack gap-3 my-4">
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Options Menu
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Action Profile</a></li>
+                    <li><a class="dropdown-item" href="#">System Preferences</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#">Disconnect</a></li>
+                </ul>
+            </div>
+
+            <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTarget" aria-expanded="false">
+                Toggle Hidden Text
+            </button>
+        </div>
+
+        <div class="collapse" id="collapseTarget">
+            <div class="card card-body bg-white border shadow-sm">
+                If this text successfully reveals and hides when clicking the blue button, your <strong>bootstrap.bundle.min.js</strong> configuration is functioning perfectly!
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
